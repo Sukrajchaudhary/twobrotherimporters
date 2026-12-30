@@ -1,5 +1,5 @@
 import { MessageCircle, ShoppingCart, MapPin } from "lucide-react";
-import { products } from "./pages";
+import { useCatalog, orderLink } from "./LiveCatalog";
 import { address, mapsUrl } from "./StoreLocation";
 
 type ProductProps = {
@@ -15,11 +15,18 @@ export function ProductDetail({
   variant,
   orderUrl,
 }: ProductProps) {
+  const { products } = useCatalog();
+  if (!products[productId]) return <p>This product is unavailable.</p>;
+  orderUrl = orderLink(products[productId]);
   const { title, img, price } = products[productId];
   return (
-    <section className="product-layout" aria-label={title}>
+    <section
+      data-product={productId}
+      className="product-layout cursor-auto break-words"
+      aria-label={title}
+    >
       <img
-        className="aspect-square w-full rounded-lg object-cover"
+        className="aspect-square w-full rounded-lg object-contain"
         src={img}
         alt={title}
       />
@@ -30,7 +37,9 @@ export function ProductDetail({
         <h1 className="text-[28px] leading-tight font-bold min-[900px]:text-4xl">
           {title}
         </h1>
-        <p className="text-base text-slate-600">{variant}</p>
+        <p className="text-base text-slate-600">
+          {products[productId].description || variant}
+        </p>
         <p className="text-3xl font-extrabold text-[#1453d8]">
           Rs. {price.toLocaleString("en-US")}
         </p>
@@ -71,6 +80,12 @@ export function ProductDetail({
           className="flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#087b54] text-sm font-semibold text-white"
         >
           <MessageCircle size={18} /> Buy now on WhatsApp
+        </a>
+        <a
+          href={"/account?product=" + productId}
+          className="rounded-lg bg-blue-700 py-3 text-center text-sm font-semibold text-white"
+        >
+          Order online
         </a>
         <button
           type="button"

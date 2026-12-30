@@ -1,3 +1,4 @@
+import { CatalogImage } from "./LiveCatalog";
 import { V3HeaderDesktop } from "./V3HeaderDesktop";
 import { V3FooterDesktop } from "./V3FooterDesktop";
 export default function Desktop30BlogDetail() {
@@ -30,10 +31,10 @@ export default function Desktop30BlogDetail() {
               className="h-[400px] relative rounded-[12px] shrink-0 w-[840px]"
               data-name="Headphone visual"
             >
-              <img
+              <CatalogImage
                 alt=""
                 className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[12px] size-full"
-                src="/d3a1f6b158314d90.png"
+                productId="StudioAncHeadphones"
               />
             </div>
             <p className="font-bold leading-[1.32] relative shrink-0 text-[#101828] text-[22px] whitespace-nowrap">

@@ -1,6 +1,12 @@
 "use client";
+import { Directory } from "../components/Collections";
+import Skeleton from "../components/Skeleton";
+import ProductPage from "../components/ProductPage";
+import { legacy } from "../components/catalog";
+
+import { CatalogContext, useLiveStore } from "../components/LiveCatalog";
 import { useEffect, useState } from "react";
-import { pages, products, destinations } from "../components/pages";
+import { pages, destinations } from "../components/pages";
 import { Basket, type Items } from "../components/Basket";
 import Results from "../components/Results";
 import { FaWhatsapp } from "react-icons/fa6";
@@ -24,6 +30,8 @@ function useItems(name: string) {
   return { items, change };
 }
 export default function Store() {
+  const { data, failed, loading } = useLiveStore();
+  const { products } = data;
   const [route, setRoute] = useState("home"),
     [mobile, setMobile] = useState(false),
     [panel, show] = useState("");
@@ -52,6 +60,9 @@ export default function Store() {
       window.removeEventListener("hashchange", navigate);
     };
   }, []);
+  const detailId = route.startsWith("product/")
+    ? route.slice(8)
+    : Object.keys(legacy).find((k) => destinations[legacy[k]] === route);
   const view = Object.hasOwn(pages, route) ? pages[route] : pages.home;
   const Screen =
     (mobile ? view.mobile : view.desktop) || view.mobile || view.desktop!;
@@ -203,11 +214,21 @@ export default function Store() {
       return;
     }
     if (key && el.closest("[data-product]"))
-      location.hash = destinations[products[key].detail];
+      location.hash = destinations[products[key].detail] || "product/" + key;
     if (text === "×") location.hash = "home";
   }
   return (
-    <>
+    <CatalogContext.Provider value={data}>
+      <div className="mx-auto flex max-w-7xl justify-end gap-5 px-4 py-2 text-sm font-semibold text-blue-700">
+        {failed && (
+          <span className="text-amber-800">
+            Catalog unavailable.{" "}
+            <button onClick={() => location.reload()}>Retry</button>
+          </span>
+        )}
+        {data.isAdmin && <a href="/admin/login">Dashboard</a>}
+        <a href="/account">{data.email ? "My orders" : "Log in / Sign up"}</a>
+      </div>
       <div
         className="store"
         onClick={click}
@@ -229,12 +250,26 @@ export default function Store() {
             search(e.target.value);
         }}
       >
-        {route.startsWith("search/") ? (
+        {loading ? (
+          <Skeleton store />
+        ) : route === "all-categories" || route === "all-brands" ? (
+          <Directory brands={route === "all-brands"} mobile={mobile} />
+        ) : detailId ? (
+          <ProductPage id={detailId} mobile={mobile} />
+        ) : route.startsWith("search/") ||
+          route === "search-results" ||
+          route.startsWith("brand-products-") ? (
           <Results
             mobile={mobile}
             key={route}
             filters={new URLSearchParams(route.split("?")[1])}
-            query={decodeURIComponent(route.slice(7).split("?")[0])}
+            query={
+              route.startsWith("brand-products-")
+                ? route.slice(15).replaceAll("-", " ")
+                : route === "search-results"
+                  ? ""
+                  : decodeURIComponent(route.slice(7).split("?")[0])
+            }
           />
         ) : (
           <Screen />
@@ -257,6 +292,6 @@ export default function Store() {
           add={panel === "saved" ? add : undefined}
         />
       )}
-    </>
+    </CatalogContext.Provider>
   );
 }

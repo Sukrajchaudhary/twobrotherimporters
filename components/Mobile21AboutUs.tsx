@@ -38,7 +38,7 @@ export default function Mobile21AboutUs() {
             <img
               alt=""
               className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[12px] size-full"
-              src="/f00ab25cbfefcb12.png"
+              src="/api/shop?image=53b791b2-7cb9-420f-9fd4-be6b0348d4e6"
             />
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { CatalogImage } from "./LiveCatalog";
 import { V3HeaderDesktop } from "./V3HeaderDesktop";
 import { V3Card4UrbanTravelBackpack } from "./cards4";
 import { V3FooterDesktop } from "./V3FooterDesktop";
@@ -32,10 +33,10 @@ export default function DesktopBrandProductsUrban() {
             className="absolute h-[180px] left-[1008px] rounded-[8px] top-[10px] w-[350px]"
             data-name="Brand collection image"
           >
-            <img
+            <CatalogImage
               alt=""
               className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full"
-              src="/e46b6b626dc98402.png"
+              productId="UrbanTravelBackpack"
             />
           </div>
           <p className="absolute font-extrabold leading-[normal] left-[28px] text-[44px] text-white top-[38px] w-[740px]">

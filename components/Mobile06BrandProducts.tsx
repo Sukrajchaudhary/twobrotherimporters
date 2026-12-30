@@ -1,3 +1,4 @@
+import { CatalogImage } from "./LiveCatalog";
 import { V3HeaderMobile } from "./V3HeaderMobile";
 import { V3Card2NovaXPro5G } from "./cards2";
 import { V3Card2AirBudsProAnc } from "./cards2";
@@ -38,10 +39,10 @@ export default function Mobile06BrandProducts() {
             className="h-[140px] relative rounded-[12px] shrink-0 w-[310px]"
             data-name="Category visual"
           >
-            <img
+            <CatalogImage
               alt=""
               className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[12px] size-full"
-              src="/d3a1f6b158314d90.png"
+              productId="StudioAncHeadphones"
             />
           </div>
         </div>

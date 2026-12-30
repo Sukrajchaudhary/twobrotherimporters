@@ -1,3 +1,4 @@
+import { CatalogImage } from "./LiveCatalog";
 import { V3HeaderDesktop } from "./V3HeaderDesktop";
 import { V3Card4NovaXPro5G } from "./cards4";
 import { V3Card4AirBudsProAnc } from "./cards4";
@@ -40,10 +41,10 @@ export default function Desktop06BrandProducts() {
             className="h-[150px] relative rounded-[12px] shrink-0 w-[410.4px]"
             data-name="Category visual"
           >
-            <img
+            <CatalogImage
               alt=""
               className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[12px] size-full"
-              src="/d3a1f6b158314d90.png"
+              productId="StudioAncHeadphones"
             />
           </div>
         </div>

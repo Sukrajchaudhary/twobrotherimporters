@@ -1,3 +1,4 @@
+import { CatalogImage } from "./LiveCatalog";
 import { V3HeaderDesktop } from "./V3HeaderDesktop";
 import { V3Card6StudioAncHeadphones } from "./cards6";
 import { V3Card6PulseGoSpeaker } from "./cards6";
@@ -31,10 +32,10 @@ export default function Desktop07ProductDetail() {
                 className="absolute left-[-1px] rounded-lg size-[445px] top-[-1px]"
                 data-name="AirBuds Pro ANC"
               >
-                <img
+                <CatalogImage
                   alt="AirBuds Pro ANC"
                   className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-lg size-full"
-                  src="/5152212562db8871.png"
+                  productId="AirBudsProAnc"
                 />
               </div>
               <div
@@ -78,40 +79,40 @@ export default function Desktop07ProductDetail() {
                 className="border border-[#e5e7eb] border-solid relative rounded-[8px] shrink-0 size-[65px]"
                 data-name="Gallery thumbnail"
               >
-                <img
+                <CatalogImage
                   alt=""
                   className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full"
-                  src="/5152212562db8871.png"
+                  productId="AirBudsProAnc"
                 />
               </div>
               <div
                 className="border border-[#e5e7eb] border-solid relative rounded-[8px] shrink-0 size-[65px]"
                 data-name="Gallery thumbnail"
               >
-                <img
+                <CatalogImage
                   alt=""
                   className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full"
-                  src="/5152212562db8871.png"
+                  productId="AirBudsProAnc"
                 />
               </div>
               <div
                 className="border border-[#e5e7eb] border-solid relative rounded-[8px] shrink-0 size-[65px]"
                 data-name="Gallery thumbnail"
               >
-                <img
+                <CatalogImage
                   alt=""
                   className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full"
-                  src="/5152212562db8871.png"
+                  productId="AirBudsProAnc"
                 />
               </div>
               <div
                 className="border border-[#e5e7eb] border-solid relative rounded-[8px] shrink-0 size-[65px]"
                 data-name="Gallery thumbnail"
               >
-                <img
+                <CatalogImage
                   alt=""
                   className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full"
-                  src="/5152212562db8871.png"
+                  productId="AirBudsProAnc"
                 />
               </div>
             </div>

@@ -1,3 +1,4 @@
+import { CatalogImage } from "./LiveCatalog";
 import { V3HeaderDesktop } from "./V3HeaderDesktop";
 import { V3Card4NovaXPro5G } from "./cards4";
 import { V3Card4AirBudsProAnc } from "./cards4";
@@ -40,10 +41,10 @@ export default function Desktop03CategoryListingFilters() {
             className="h-[150px] relative rounded-[12px] shrink-0 w-[410.4px]"
             data-name="Category visual"
           >
-            <img
+            <CatalogImage
               alt=""
               className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[12px] size-full"
-              src="/7817c77217af508f.png"
+              productId="NovaXPro5G"
             />
           </div>
         </div>

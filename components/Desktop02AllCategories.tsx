@@ -1,3 +1,4 @@
+import { CatalogImage } from "./LiveCatalog";
 import { V3HeaderDesktop } from "./V3HeaderDesktop";
 import { V3FooterDesktop } from "./V3FooterDesktop";
 export default function Desktop02AllCategories() {
@@ -30,10 +31,10 @@ export default function Desktop02AllCategories() {
               className="h-[176px] relative rounded-[10px] shrink-0 w-[236.8px]"
               data-name="Smartphones"
             >
-              <img
+              <CatalogImage
                 alt=""
                 className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[10px] size-full"
-                src="/7817c77217af508f.png"
+                productId="NovaXPro5G"
               />
             </div>
             <p className="font-semibold leading-[1.32] relative shrink-0 text-[#101828] text-[17px] w-[236.8px]">
@@ -49,10 +50,10 @@ export default function Desktop02AllCategories() {
               className="h-[176px] relative rounded-[10px] shrink-0 w-[236.8px]"
               data-name="Tablets"
             >
-              <img
+              <CatalogImage
                 alt=""
                 className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[10px] size-full"
-                src="/e5437faaf24b7098.png"
+                productId="TabPlus"
               />
             </div>
             <p className="font-semibold leading-[1.32] relative shrink-0 text-[#101828] text-[17px] w-[236.8px]">
@@ -68,10 +69,10 @@ export default function Desktop02AllCategories() {
               className="h-[176px] relative rounded-[10px] shrink-0 w-[236.8px]"
               data-name="Earbuds"
             >
-              <img
+              <CatalogImage
                 alt=""
                 className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[10px] size-full"
-                src="/5152212562db8871.png"
+                productId="AirBudsProAnc"
               />
             </div>
             <p className="font-semibold leading-[1.32] relative shrink-0 text-[#101828] text-[17px] w-[236.8px]">
@@ -87,10 +88,10 @@ export default function Desktop02AllCategories() {
               className="h-[176px] relative rounded-[10px] shrink-0 w-[236.8px]"
               data-name="Smartwatches"
             >
-              <img
+              <CatalogImage
                 alt=""
                 className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[10px] size-full"
-                src="/dc9a169e3575c31a.png"
+                productId="ActiveProWatch"
               />
             </div>
             <p className="font-semibold leading-[1.32] relative shrink-0 text-[#101828] text-[17px] w-[236.8px]">
@@ -106,10 +107,10 @@ export default function Desktop02AllCategories() {
               className="h-[176px] relative rounded-[10px] shrink-0 w-[236.8px]"
               data-name="Laptops"
             >
-              <img
+              <CatalogImage
                 alt=""
                 className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[10px] size-full"
-                src="/f4e00e4be8565eb6.png"
+                productId="UltraBook"
               />
             </div>
             <p className="font-semibold leading-[1.32] relative shrink-0 text-[#101828] text-[17px] w-[236.8px]">
@@ -130,10 +131,10 @@ export default function Desktop02AllCategories() {
               className="h-[176px] relative rounded-[10px] shrink-0 w-[236.8px]"
               data-name="Headphones"
             >
-              <img
+              <CatalogImage
                 alt=""
                 className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[10px] size-full"
-                src="/d3a1f6b158314d90.png"
+                productId="StudioAncHeadphones"
               />
             </div>
             <p className="font-semibold leading-[1.32] relative shrink-0 text-[#101828] text-[17px] w-[236.8px]">
@@ -149,10 +150,10 @@ export default function Desktop02AllCategories() {
               className="h-[176px] relative rounded-[10px] shrink-0 w-[236.8px]"
               data-name="Speakers"
             >
-              <img
+              <CatalogImage
                 alt=""
                 className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[10px] size-full"
-                src="/758b98a4c99a2112.png"
+                productId="PulseGoSpeaker"
               />
             </div>
             <p className="font-semibold leading-[1.32] relative shrink-0 text-[#101828] text-[17px] w-[236.8px]">
@@ -168,10 +169,10 @@ export default function Desktop02AllCategories() {
               className="h-[176px] relative rounded-[10px] shrink-0 w-[236.8px]"
               data-name="Power tools"
             >
-              <img
+              <CatalogImage
                 alt=""
                 className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[10px] size-full"
-                src="/47020e469d098a19.png"
+                productId="ProDriveCordlessDrill"
               />
             </div>
             <p className="font-semibold leading-[1.32] relative shrink-0 text-[#101828] text-[17px] w-[236.8px]">
@@ -187,10 +188,10 @@ export default function Desktop02AllCategories() {
               className="h-[176px] relative rounded-[10px] shrink-0 w-[236.8px]"
               data-name="Home appliances"
             >
-              <img
+              <CatalogImage
                 alt=""
                 className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[10px] size-full"
-                src="/95ab59abe229aae0.png"
+                productId="SteelElectricKettle"
               />
             </div>
             <p className="font-semibold leading-[1.32] relative shrink-0 text-[#101828] text-[17px] w-[236.8px]">
@@ -206,10 +207,10 @@ export default function Desktop02AllCategories() {
               className="h-[176px] relative rounded-[10px] shrink-0 w-[236.8px]"
               data-name="Lifestyle"
             >
-              <img
+              <CatalogImage
                 alt=""
                 className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[10px] size-full"
-                src="/e46b6b626dc98402.png"
+                productId="UrbanTravelBackpack"
               />
             </div>
             <p className="font-semibold leading-[1.32] relative shrink-0 text-[#101828] text-[17px] w-[236.8px]">

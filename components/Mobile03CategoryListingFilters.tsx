@@ -1,3 +1,4 @@
+import { CatalogImage } from "./LiveCatalog";
 import { V3HeaderMobile } from "./V3HeaderMobile";
 import { V3Card2NovaXPro5G } from "./cards2";
 import { V3Card2AirBudsProAnc } from "./cards2";
@@ -38,10 +39,10 @@ export default function Mobile03CategoryListingFilters() {
             className="h-[140px] relative rounded-[12px] shrink-0 w-[310px]"
             data-name="Category visual"
           >
-            <img
+            <CatalogImage
               alt=""
               className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[12px] size-full"
-              src="/7817c77217af508f.png"
+              productId="NovaXPro5G"
             />
           </div>
         </div>

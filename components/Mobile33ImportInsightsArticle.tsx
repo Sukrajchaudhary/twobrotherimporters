@@ -33,7 +33,7 @@ export default function Mobile33ImportInsightsArticle() {
               <img
                 alt=""
                 className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[12px] size-full"
-                src="/f00ab25cbfefcb12.png"
+                src="/api/shop?image=53b791b2-7cb9-420f-9fd4-be6b0348d4e6"
               />
             </div>
             <p className="font-bold leading-[1.32] relative shrink-0 text-[#101828] text-[22px] whitespace-nowrap">

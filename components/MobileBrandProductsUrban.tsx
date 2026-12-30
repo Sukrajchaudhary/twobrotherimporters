@@ -1,3 +1,4 @@
+import { CatalogImage } from "./LiveCatalog";
 import { V3HeaderMobile } from "./V3HeaderMobile";
 import { V3Card2UrbanTravelBackpack } from "./cards2";
 import { V3FooterMobile } from "./V3FooterMobile";
@@ -32,10 +33,10 @@ export default function MobileBrandProductsUrban() {
             className="absolute h-[124px] left-[222px] rounded-[8px] top-[10px] w-[126px]"
             data-name="Brand collection image"
           >
-            <img
+            <CatalogImage
               alt=""
               className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full"
-              src="/e46b6b626dc98402.png"
+              productId="UrbanTravelBackpack"
             />
           </div>
           <p className="absolute font-extrabold leading-[normal] left-[16px] text-[31px] text-white top-[27px] w-[197px]">

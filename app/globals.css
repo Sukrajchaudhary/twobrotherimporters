@@ -183,3 +183,7 @@ button:hover,
     overflow-x: hidden;
   }
 }
+
+.shop-form label {display:block;font-size:14px;font-weight:600}
+.shop-form :is(input,select,textarea){display:block;width:100%;padding:11px;margin-top:6px;border:1px solid #cbd5e1;border-radius:8px;font-weight:400;outline-color:#1453d8}
+.shop-form input::file-selector-button {color:#1453d8;margin-right:10px;cursor:pointer}

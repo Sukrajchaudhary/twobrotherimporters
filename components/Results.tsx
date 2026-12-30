@@ -1,35 +1,10 @@
-import * as Small from "./cards2";
-import * as Large from "./cards6";
+import { LiveCard, useCatalog } from "./LiveCatalog";
 import { V3HeaderMobile } from "./V3HeaderMobile";
 import { V3HeaderDesktop } from "./V3HeaderDesktop";
 import { V3FooterDesktop } from "./V3FooterDesktop";
 import { V3FooterMobile } from "./V3FooterMobile";
-import { products } from "./pages";
+
 import { useState } from "react";
-const cards: Record<string, React.ComponentType[]> = {
-  StudioAncHeadphones: [
-    Small.V3Card2StudioAncHeadphones,
-    Large.V3Card6StudioAncHeadphones,
-  ],
-  UltraBook: [Small.V3Card2UltraBook, Large.V3Card6UltraBook],
-  ActiveProWatch: [Small.V3Card2ActiveProWatch, Large.V3Card6ActiveProWatch],
-  PulseGoSpeaker: [Small.V3Card2PulseGoSpeaker, Large.V3Card6PulseGoSpeaker],
-  AirBudsProAnc: [Small.V3Card2AirBudsProAnc, Large.V3Card6AirBudsProAnc],
-  NovaXPro5G: [Small.V3Card2NovaXPro5G, Large.V3Card6NovaXPro5G],
-  TabPlus: [Small.V3Card2TabPlus, Large.V3Card6TabPlus],
-  UrbanTravelBackpack: [
-    Small.V3Card2UrbanTravelBackpack,
-    Large.V3Card6UrbanTravelBackpack,
-  ],
-  SteelElectricKettle: [
-    Small.V3Card2SteelElectricKettle,
-    Large.V3Card6SteelElectricKettle,
-  ],
-  ProDriveCordlessDrill: [
-    Small.V3Card2ProDriveCordlessDrill,
-    Large.V3Card6ProDriveCordlessDrill,
-  ],
-};
 const tags: Record<string, string> = {
   NovaXPro5G: "smartphones mobiles phones",
   PulseGoSpeaker: "speakers audio",
@@ -51,6 +26,7 @@ export default function Results({
   mobile: boolean;
   query: string;
 }) {
+  const { products } = useCatalog();
   const [sort, setSort] = useState("");
   const [max, setMax] = useState(filters.get("max") || "");
   const filtersList = (filters.get("options") || "").split("|").filter(Boolean);
@@ -64,7 +40,11 @@ export default function Results({
       price >= Number(filters.get("min")) &&
       (!brands.length ||
         brands.some(
-          (b) => b === "TBI" || title.toLowerCase().includes(b.toLowerCase()),
+          (b) =>
+            b === "TBI" ||
+            (title + " " + (products[key].brand || ""))
+              .toLowerCase()
+              .includes(b.toLowerCase()),
         )) &&
       (!ranges.length ||
         ranges.some((r) => {
@@ -77,17 +57,30 @@ export default function Results({
         }))
     );
   }
-  const list = Object.keys(cards).filter(
+  const field = filters.get("field");
+  const list = Object.keys(products).filter(
     (k) =>
       matches(k) &&
-      query
-        .toLowerCase()
-        .split(/\s+/)
-        .every((q) =>
-          (products[k].title + " " + tags[k] + " tbi")
+      (field === "brand" || field === "category"
+        ? products[k][field]?.toLowerCase() === query.toLowerCase()
+        : query
             .toLowerCase()
-            .includes(q),
-        ) &&
+            .split(/\s+/)
+            .every((q) =>
+              (
+                products[k].title +
+                " " +
+                [
+                  tags[k],
+                  products[k].description,
+                  products[k].brand,
+                  products[k].category,
+                ].join(" ") +
+                " tbi"
+              )
+                .toLowerCase()
+                .includes(q),
+            )) &&
       (!max || products[k].price <= +max),
   );
   if (sort)
@@ -124,8 +117,7 @@ export default function Results({
         </div>
         <div className="flex min-h-72 flex-wrap gap-3">
           {list.map((k) => {
-            const Card = cards[k][mobile ? 0 : 1];
-            return <Card key={k} />;
+            return <LiveCard key={k} id={k} size={mobile ? 2 : 6} />;
           })}
           {!list.length && (
             <div className="flex w-full flex-col items-center justify-center gap-4 rounded-xl bg-slate-50 p-6 text-center">

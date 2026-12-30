@@ -1,3 +1,4 @@
+import { CatalogImage } from "./LiveCatalog";
 import { V3HeaderDesktop } from "./V3HeaderDesktop";
 import { V3FooterDesktop } from "./V3FooterDesktop";
 export default function Desktop31AllCategoriesMenu() {
@@ -44,7 +45,7 @@ export default function Desktop31AllCategoriesMenu() {
               <img
                 alt=""
                 className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[12px] size-full"
-                src="/5bc8d2d660fad2dc.png"
+                src="/api/shop?image=f8394ef8-55eb-478a-ae29-7476445f9c87"
               />
             </div>
             <div
@@ -59,10 +60,10 @@ export default function Desktop31AllCategoriesMenu() {
                   className="relative rounded-[12px] shrink-0 size-[78px]"
                   data-name="Smartphones"
                 >
-                  <img
+                  <CatalogImage
                     alt=""
                     className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[12px] size-full"
-                    src="/7817c77217af508f.png"
+                    productId="NovaXPro5G"
                   />
                 </div>
                 <p className="font-semibold leading-[1.32] relative shrink-0 text-[#101828] text-[13px] text-center w-[192px]">
@@ -77,10 +78,10 @@ export default function Desktop31AllCategoriesMenu() {
                   className="relative rounded-[12px] shrink-0 size-[78px]"
                   data-name="Tablets"
                 >
-                  <img
+                  <CatalogImage
                     alt=""
                     className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[12px] size-full"
-                    src="/e5437faaf24b7098.png"
+                    productId="TabPlus"
                   />
                 </div>
                 <p className="font-semibold leading-[1.32] relative shrink-0 text-[#101828] text-[13px] text-center w-[192px]">
@@ -95,10 +96,10 @@ export default function Desktop31AllCategoriesMenu() {
                   className="relative rounded-[12px] shrink-0 size-[78px]"
                   data-name="Earbuds"
                 >
-                  <img
+                  <CatalogImage
                     alt=""
                     className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[12px] size-full"
-                    src="/5152212562db8871.png"
+                    productId="AirBudsProAnc"
                   />
                 </div>
                 <p className="font-semibold leading-[1.32] relative shrink-0 text-[#101828] text-[13px] text-center w-[192px]">
@@ -113,10 +114,10 @@ export default function Desktop31AllCategoriesMenu() {
                   className="relative rounded-[12px] shrink-0 size-[78px]"
                   data-name="Smartwatches"
                 >
-                  <img
+                  <CatalogImage
                     alt=""
                     className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[12px] size-full"
-                    src="/dc9a169e3575c31a.png"
+                    productId="ActiveProWatch"
                   />
                 </div>
                 <p className="font-semibold leading-[1.32] relative shrink-0 text-[#101828] text-[13px] text-center w-[192px]">
@@ -131,10 +132,10 @@ export default function Desktop31AllCategoriesMenu() {
                   className="relative rounded-[12px] shrink-0 size-[78px]"
                   data-name="Laptops"
                 >
-                  <img
+                  <CatalogImage
                     alt=""
                     className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[12px] size-full"
-                    src="/f4e00e4be8565eb6.png"
+                    productId="UltraBook"
                   />
                 </div>
                 <p className="font-semibold leading-[1.32] relative shrink-0 text-[#101828] text-[13px] text-center w-[192px]">

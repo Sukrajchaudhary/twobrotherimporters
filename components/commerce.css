@@ -1,0 +1,641 @@
+﻿.commerce {
+  --line: #e4e9f1;
+  --muted: #64738a;
+  --ink: #17243c;
+  --blue: #315eea;
+  --light: #f7f9fc;
+  min-height: 100dvh;
+  background: #f5f7fb;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.4;
+  padding-left: 238px;
+}
+.commerce :is(b, strong) {
+  font-weight: 600;
+}
+.commerce button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.commerce :is(button, a):focus-visible {
+  outline: 2px solid #779aff;
+  outline-offset: 2px;
+}
+.commerce :is(input, select, textarea) {
+  accent-color: var(--blue);
+  min-width: 0;
+  outline-color: var(--blue);
+}
+.commerce :is(input, textarea)::placeholder {
+  color: var(--muted);
+}
+.commerce :is(.muted, p, small) {
+  color: var(--muted);
+}
+.commerce small {
+  display: block;
+  font-size: 12px;
+}
+.commerce h1 {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 39px;
+}
+.commerce h2 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+.commerce h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.commerce .logo,
+.commerce .workspace,
+.commerce .profile,
+.commerce > header,
+.commerce > header a,
+.commerce .today,
+.commerce .actions,
+.commerce .primary,
+.commerce .secondary,
+.commerce .tools,
+.commerce .alert-row,
+.commerce .customer,
+.commerce .product-name,
+.commerce .filters,
+.commerce .find,
+.commerce .record.labels button,
+.commerce footer,
+.commerce .list-top nav,
+.commerce .list-top nav button,
+.commerce .line,
+.commerce .item-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.commerce > aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 238px;
+  background: #101c32;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 18px 12px;
+  overflow: auto;
+  z-index: 21;
+}
+.commerce > aside small {
+  color: #b4bfd1;
+  font-weight: 400;
+}
+.commerce .logo {
+  padding-left: 6px;
+  margin-bottom: 36px;
+  gap: 12px;
+}
+.commerce .logo strong {
+  font-size: 15px;
+  line-height: 24px;
+  font-weight: 700;
+}
+.commerce i,
+.commerce .avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.commerce i {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+.commerce .logo small {
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+.commerce .mobile-brand {
+  display: none;
+}
+@media (max-width: 1000px) {
+  .commerce .mobile-brand {
+    display: block;
+  }
+}
+.commerce .workspace {
+  background: #19273e;
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin: 31px 0;
+  font-weight: 500;
+  text-align: left;
+  width: 100%;
+}
+.commerce aside nav small {
+  background: #2b426a;
+  border-radius: 7px;
+  width: 34px;
+  height: 34px;
+  color: white;
+  font-weight: 700;
+}
+.commerce aside h4 {
+  margin: 0 10px 14px;
+  color: #b4bfd1;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 700;
+}
+.commerce aside nav button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 14px;
+  padding: 0 13px;
+  height: 44px;
+  border-radius: 8px;
+  text-transform: capitalize;
+  font-weight: 600;
+  color: #b4bfd1;
+  margin-bottom: 6px;
+}
+.commerce aside nav button[aria-current],
+.commerce .primary,
+.commerce .records footer button[aria-current] {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+.commerce aside nav small {
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  border-radius: 5px;
+  font-size: 11px;
+  line-height: 20px;
+}
+.commerce .bottom {
+  margin-top: auto;
+}
+.commerce .bottom .workspace {
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+.commerce .profile {
+  border-top: 1px solid #2a3851;
+  padding: 12px 4px 0;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  width: 100%;
+}
+.commerce .avatar {
+  border-radius: 50%;
+  background: #e8edfa;
+  color: #516aaa;
+  font-size: 12px;
+  font-weight: 600;
+  width: 36px;
+  height: 36px;
+}
+.commerce > header {
+  height: 72px;
+  background: white;
+  padding: 0 29px;
+  border-bottom: 1px solid var(--line);
+  gap: 14px;
+  text-transform: capitalize;
+}
+.commerce > header a,
+.commerce .today {
+  font-size: 13px;
+  color: var(--muted);
+}
+.commerce .today {
+  margin-left: auto;
+  margin-right: 14px;
+}
+.commerce .content {
+  max-width: 1540px;
+  margin: auto;
+  padding: 29px 30px 42px;
+}
+.commerce .heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 23px;
+}
+.commerce .heading p {
+  margin-top: 6px;
+  font-size: 15px;
+}
+.commerce .actions {
+  gap: 12px;
+}
+.commerce .primary,
+.commerce .secondary {
+  min-height: 40px;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.commerce .secondary {
+  background: white;
+  border: 1px solid var(--line);
+}
+.commerce .actions .primary {
+  min-width: 160px;
+}
+.commerce .panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  min-width: 0;
+}
+.commerce .metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 23px;
+}
+.commerce .metrics section {
+  height: 122px;
+  padding: 16px 17px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.commerce .metrics i {
+  float: right;
+}
+.commerce .metrics strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 37px;
+  color: var(--ink);
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+  overflow: auto;
+}
+.commerce .metrics small {
+  margin-top: 11px;
+  font-weight: 400;
+}
+.commerce .green {
+  background: #e9f7ef;
+  color: #13794b;
+}
+.commerce .blue {
+  background: #e9efff;
+  color: var(--blue);
+}
+.commerce .amber {
+  background: #fff3df;
+  color: #a36516;
+}
+.commerce .red {
+  background: #fcebed;
+  color: #b83347;
+}
+.commerce .grey {
+  background: #eef1f5;
+  color: #58677f;
+}
+.commerce .insights {
+  display: grid;
+  grid-template-columns: 1.68fr 1fr;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.commerce .insights section {
+  padding: 16px 17px;
+  height: 335px;
+}
+.commerce h2 + p {
+  font-size: 13px;
+  margin-top: 5px;
+}
+.commerce .link {
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+}
+.commerce button.link {
+  float: right;
+  margin-top: 4px;
+}
+.commerce .plot {
+  position: relative;
+  display: flex;
+  margin: 24px 4px 0 32px;
+  height: 203px;
+}
+.commerce .rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--line);
+}
+.commerce .rule small {
+  position: absolute;
+  right: 100%;
+  transform: translateY(-55%);
+  padding-right: 5px;
+  font-size: 11px;
+}
+.commerce .bar {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.commerce .bar i {
+  width: 41%;
+  max-width: 37px;
+  background: var(--blue);
+  border-radius: 5px;
+  min-height: 2px;
+}
+.commerce .bar small {
+  position: absolute;
+  top: calc(100% + 10px);
+  white-space: nowrap;
+}
+.commerce .no-sales {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 4px 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.commerce .alerts p {
+  margin-bottom: 10px;
+}
+.commerce .alert-row {
+  width: 100%;
+  height: 64px;
+  font-size: 13px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.commerce .alert-row:last-child {
+  border: 0;
+}
+.commerce .thumb {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  object-fit: cover;
+  background: var(--light);
+}
+.commerce .alert-row .thumb {
+  width: 42px;
+  height: 42px;
+}
+.commerce :is(.alert-row, .customer, .product-name) > span:not(.stock) {
+  min-width: 0;
+}
+.commerce :is(.alert-row, .customer, .product-name) b,
+.commerce .record > span:not(.stock),
+.commerce .record small,
+.commerce .recent-row b {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.commerce :is(.alert-row, .customer, .order-number) small {
+  margin-top: 4px;
+}
+.commerce .stock,
+.commerce .tag {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  white-space: nowrap;
+}
+.commerce .alert-row .stock {
+  margin-left: auto;
+}
+.commerce .stock.low {
+  color: #a36516;
+}
+.commerce .stock.empty {
+  color: #b83347;
+}
+.commerce .tag {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  width: fit-content;
+}
+.commerce .recent,
+.commerce .records {
+  overflow: hidden;
+}
+.commerce .recent > div:first-child {
+  padding: 15px 21px 8px;
+}
+.commerce .recent > div:first-child p {
+  margin-top: 1px;
+}
+.commerce .recent-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 17% 26% 16% 17% 24%;
+  padding: 0 22px;
+  align-items: center;
+  text-align: left;
+  height: 60px;
+  border-bottom: 1px solid var(--line);
+}
+.commerce .labels {
+  background: var(--light);
+  height: 38px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.commerce .empty-note {
+  padding: 36px 8px;
+  text-align: center;
+}
+.commerce .list-top {
+  padding: 17px 21px 0;
+}
+.commerce .list-top p {
+  margin-top: 3px;
+}
+.commerce .list-top nav {
+  gap: 24px;
+  overflow-x: auto;
+  margin-top: 3px;
+}
+.commerce .list-top nav button {
+  white-space: nowrap;
+  height: 47px;
+  font-weight: 600;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+}
+.commerce .list-top nav button[aria-pressed="true"] {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.commerce .list-top nav small {
+  background: #eef1f5;
+  font-size: 11px;
+  border-radius: 4px;
+  padding: 3px 8px;
+}
+.commerce .list-top nav button[aria-pressed="true"] small {
+  background: #e9efff;
+  color: var(--blue);
+}
+.commerce .filters {
+  padding: 14px 21px;
+  border-block: 1px solid var(--line);
+}
+.commerce .find,
+.commerce .drop {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  height: 40px;
+  padding: 0 12px;
+}
+.commerce .find {
+  margin-right: auto;
+  width: 330px;
+}
+.commerce .find input {
+  width: 100%;
+  outline: none;
+}
+.commerce .find:focus-within {
+  border-color: var(--blue);
+}
+.commerce .drop,
+.commerce .select-field {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.commerce select {
+  appearance: none;
+}
+.commerce .drop select {
+  height: 100%;
+  padding-right: 30px;
+  min-width: 96px;
+  max-width: 160px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.commerce :is(.drop, .select-field) > img {
+  position: absolute;
+  right: 10px;
+  pointer-events: none;
+}
+.commerce .record {
+  display: grid;
+  align-items: center;
+  height: 72px;
+  border-bottom: 1px solid var(--line);
+  padding: 0 18px 0 22px;
+  grid-template-columns:
+    42px minmax(0, 2.35fr)
+    1fr 1fr 0.95fr 0.92fr 0.86fr 105px;
+  font-size: 13px;
+}
+.commerce .orders .record {
+  grid-template-columns: 42px 1fr minmax(0, 2fr) 1.12fr 1.06fr 0.8fr 1fr 105px;
+}
+.commerce .banners .record {
+  grid-template-columns: 1fr 105px;
+}
+.commerce .record.labels {
+  height: 45px;
+  font-size: 12px;
+}
+.commerce .record.labels button {
+  gap: 7px;
+}
+.commerce input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+}
+.commerce .product-name,
+.commerce .order-number {
+  text-align: left;
+  min-width: 0;
+  padding-right: 10px;
+}
+.commerce .customer {
+  min-width: 0;
+  padding-right: 10px;
+}
+.commerce .customer .avatar {
+  min-width: 36px;
+}
+.commerce .record .amount {
+  font-size: 14px;
+}
+.commerce .tools {
+  justify-content: space-between;
+  gap: 0;
+}
+.commerce .tools button {
+  padding: 8px;
+}
+.commerce .tools button:hover,
+.commerce .record:not(.labels):hover,
+.commerce .recent-row:not(.labels):hover {
+  background: #f5f8ff;
+}
+.commerce footer {
+  justify-content: flex-end;
+  padding: 10px 17px;
+  gap: 6px;
+}
+.commerce footer span {
+  margin-right: auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+.commerce .records footer button {
+  width: 26px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  font-weight: 600;
+  color: var(--muted);
+}
+.commerce .dock,
+.commerce .hamb,
+.commerce .mobile-only,
+.commerce .product-name small {
+  display: none;
+}
+.commerce .scrim {
+  position: fixed;
+  inset: 0;
+  background: #101c3266;
+  z-index: 20;
+}

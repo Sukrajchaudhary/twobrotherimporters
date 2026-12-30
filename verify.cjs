@@ -3,9 +3,11 @@ const { chromium } = require("playwright-core");
   const b = await chromium.launch({ channel: "msedge", headless: true });
   try {
     const p = await b.newPage({ viewport: { width: 1440, height: 950 } });
-    p.setDefaultTimeout(4000);
-    p.on("pageerror", (e) => console.error(e.message.slice(0, 120)));
-    await p.goto("http://localhost:3088", { waitUntil: "networkidle" });
+    p.setDefaultTimeout(15000);
+    const failures = [];
+    p.on("pageerror", (e) => failures.push(e.message.slice(0, 120)));
+    await p.goto("http://localhost:3088", { waitUntil: "domcontentloaded" });
+    await p.waitForSelector("[data-product] img", { timeout: 60000 });
     for (const width of [1440, 390]) {
       await p.setViewportSize({ width, height: 950 });
       await p.waitForTimeout(500);
@@ -14,7 +16,7 @@ const { chromium } = require("playwright-core");
         await p.evaluate(() => [
           document.body.scrollHeight,
           document.body.scrollWidth,
-          Array.from(document.images).filter((i) => !i.naturalWidth).length,
+          Array.from(document.images).filter((i) => i.complete && !i.naturalWidth).length,
           Array.from(
             document.querySelectorAll(
               '[data-name="Header"],[data-name="Footer"],[data-name^="Product ·"]',
@@ -27,9 +29,11 @@ const { chromium } = require("playwright-core");
       await p.screenshot({
         path: process.env.TEMP + "/store" + width + ".png",
       });
-      await p.locator('[data-name="Button · Add to cart"]').first().click();
+      const card = p.locator("[data-product]").first();
+      const title = await card.locator("img").first().getAttribute("alt");
+      await card.locator('[data-name="Button · Add to cart"]').click();
       const order = await p.getByText("Order on WhatsApp").getAttribute("href");
-      if (!decodeURIComponent(order).includes("Nova X Pro 5G"))
+      if (!title || !new URL(order).searchParams.get("text")?.includes(title))
         throw new Error("Order mismatch");
       await p.keyboard.press("Escape");
       await p.evaluate(() => scrollTo(0, 0));
@@ -214,11 +218,12 @@ const { chromium } = require("playwright-core");
           width: document.body.scrollWidth,
         }));
         if (result.empty || result.broken || result.width > width + 1)
-          console.log(slug, result);
+          failures.push({ slug, width, result });
         count++;
       }
       console.log(width, count);
     }
+    if (failures.length) throw new Error(JSON.stringify(failures));
   } finally {
     await b.close();
   }

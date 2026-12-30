@@ -1,3 +1,4 @@
+import { CatalogImage } from "./LiveCatalog";
 import { V3HeaderMobile } from "./V3HeaderMobile";
 import { V3Card2StudioAncHeadphones } from "./cards2";
 import { V3FooterMobile } from "./V3FooterMobile";
@@ -32,10 +33,10 @@ export default function MobileBrandProductsStudio() {
             className="absolute h-[124px] left-[222px] rounded-[8px] top-[10px] w-[126px]"
             data-name="Brand collection image"
           >
-            <img
+            <CatalogImage
               alt=""
               className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full"
-              src="/d3a1f6b158314d90.png"
+              productId="StudioAncHeadphones"
             />
           </div>
           <p className="absolute font-extrabold leading-[normal] left-[16px] text-[31px] text-white top-[27px] w-[197px]">
