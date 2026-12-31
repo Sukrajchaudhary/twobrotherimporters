@@ -32,11 +32,9 @@ export function clearOrdered(form: FormData) {
 }
 export function DeliveryFields({
   row,
-  email,
   previous = [],
 }: {
   row?: Row;
-  email?: string;
   previous?: Row[];
 }) {
   const [copy, choose] = useState("");
@@ -59,12 +57,12 @@ export function DeliveryFields({
       <h3>Customer information</h3>
       {!row && known.length > 0 && (
         <label>
-          {email ? "Use a previous address" : "Returning customer"}
+          Returning customer
           <select value={copy} onChange={(e) => choose(e.target.value)}>
             <option value="">Enter new details</option>
             {known.map((r) => (
               <option key={r.id} value={r.id}>
-                {r.customer} · {email ? r.address : r.email + " · " + r.address}
+                {r.customer} · {r.email} · {r.address}
               </option>
             ))}
           </select>
@@ -92,8 +90,8 @@ export function DeliveryFields({
               required
               maxLength={254}
               autoComplete="email"
-              readOnly={!!row || !!email}
-              defaultValue={email || details?.email}
+              readOnly={!!row}
+              defaultValue={details?.email}
               placeholder="name@example.com"
             />
           </label>
@@ -201,7 +199,8 @@ export function OrderItems({
       if (p) {
         p.price = item.price;
         p.title = item.title;
-        if (p.stock != null) p.stock = Math.max(p.stock, item.qty);
+        if (p.stock != null)
+          p.stock = Math.max(p.stock + (item.taken || 0), item.qty);
       } else
         options.push({
           id: item.product,

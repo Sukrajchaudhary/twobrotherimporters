@@ -1,3 +1,4 @@
+import StoreActions from "./StoreActions";
 import { CategoryNav } from "./CategoryNav";
 import { cn } from "@/lib/utils";
 import { StoreLocation } from "./StoreLocation";
@@ -71,42 +72,7 @@ export function V3HeaderDesktop({ className }: { className?: string }) {
               className="min-w-0 flex-1 text-[13px] text-slate-800 outline-none"
             />
           </form>
-          <a
-            className="block cursor-pointer font-semibold leading-[0] relative shrink-0 text-[#087b54] text-[14px] whitespace-nowrap"
-            href="https://wa.me/9779741660157?text=Hello%202%20Brothers%20Importers!%20I%20would%20like%20help%20with%20a%20product%20or%20an%20order."
-            target="_blank"
-          >
-            <p className="leading-[1.32]">WhatsApp</p>
-          </a>
-          <a
-            tabIndex={0}
-            role="link"
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && e.currentTarget === e.target)
-                e.currentTarget.click();
-            }}
-            className="block cursor-pointer font-normal leading-[0] relative shrink-0 text-[#101828] text-[25px] whitespace-nowrap"
-            data-route="23:2705"
-          >
-            <p className="leading-[1.32]">♡</p>
-          </a>
-          <a
-            tabIndex={0}
-            role="link"
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && e.currentTarget === e.target)
-                e.currentTarget.click();
-            }}
-            className="block cursor-pointer h-[44px] relative shrink-0 w-[40px]"
-            data-route="23:2846"
-            data-name="Shopping cart"
-          >
-            <img
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/1f6d93cd9aead179.svg"
-            />
-          </a>
+          <StoreActions />
         </div>
         <div
           className="bg-[#e5e7eb] h-px relative shrink-0 w-[1440px]"

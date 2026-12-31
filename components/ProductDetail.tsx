@@ -82,10 +82,10 @@ export function ProductDetail({
           <MessageCircle size={18} /> Buy now on WhatsApp
         </a>
         <a
-          href={"/account?product=" + productId}
+          href={"/checkout?product=" + productId}
           className="rounded-lg bg-blue-700 py-3 text-center text-sm font-semibold text-white"
         >
-          Order online
+          Guest checkout
         </a>
         <button
           type="button"

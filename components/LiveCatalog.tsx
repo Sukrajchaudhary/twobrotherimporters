@@ -14,10 +14,9 @@ type Item = {
 };
 type Banner = { id: string; title: string; img: string; mobile?: string };
 type Catalog = {
+  cartCount?: number;
   products: Record<string, Item>;
   banners: Banner[];
-  email?: string;
-  isAdmin?: boolean;
 };
 export const CatalogContext = createContext<Catalog>({
   products: {},
@@ -26,9 +25,23 @@ export const CatalogContext = createContext<Catalog>({
 export function useCatalog() {
   return useContext(CatalogContext);
 }
-export function useLiveStore() {
-  const [data, set] = useState<Catalog>({ products: {}, banners: [] });
-  const [loading, load] = useState(true);
+export type StoreData = {
+  products: (Omit<Item, "detail"> & { id: string })[];
+  banners: Banner[];
+};
+function normalize(json: StoreData): Catalog {
+  return {
+    banners: json.banners,
+    products: Object.fromEntries(
+      json.products.map((p) => [p.id, { ...p, detail: legacy[p.id] || "" }]),
+    ),
+  };
+}
+export function useLiveStore(initial: StoreData | null) {
+  const [data, set] = useState<Catalog>(() =>
+    initial ? normalize(initial) : { products: {}, banners: [] },
+  );
+  const [loading, load] = useState(!initial);
   const [failed, fail] = useState(false);
   useEffect(() => {
     let active = true;
@@ -38,15 +51,7 @@ export function useLiveStore() {
         if (!res.ok) throw Error();
         const json = await res.json();
         if (active) {
-          set({
-            ...json,
-            products: Object.fromEntries(
-              json.products.map((p: Item & { id: string }) => [
-                p.id,
-                { ...p, detail: legacy[p.id] || "" },
-              ]),
-            ),
-          });
+          set(normalize(json));
           fail(false);
         }
       } catch {
@@ -54,13 +59,13 @@ export function useLiveStore() {
       }
       if (active) load(false);
     }
-    refresh();
+    if (!initial) refresh();
     window.addEventListener("focus", refresh);
     return () => {
       active = false;
       window.removeEventListener("focus", refresh);
     };
-  }, []);
+  }, [initial]);
   return { data, failed, loading };
 }
 export function orderLink(p: Item) {
@@ -178,6 +183,7 @@ export function Campaigns({ mobile = false }: { mobile?: boolean }) {
         >
           <img
             className="absolute inset-0 -z-20 size-full object-cover"
+            fetchPriority="high"
             src={(mobile && b.mobile) || b.img}
             alt={b.title}
           />

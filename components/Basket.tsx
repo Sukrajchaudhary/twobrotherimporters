@@ -108,7 +108,7 @@ export function Basket({
               </p>
             </div>
             <Button asChild className="mb-3 w-full bg-[#1453d8]">
-              <a href="/account?cart=1">Checkout · {money(total)}</a>
+              <a href="/checkout?cart=1">Checkout · {money(total)}</a>
             </Button>
             <Button asChild className="w-full bg-[#087b54]">
               <a

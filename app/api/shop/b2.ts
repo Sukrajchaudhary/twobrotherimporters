@@ -10,6 +10,7 @@ async function connect() {
   const auth = await checked(
     await fetch("https://api.backblazeb2.com/b2api/v3/b2_authorize_account", {
       cache: "no-store",
+      signal: AbortSignal.timeout(15000),
       headers: {
         Authorization:
           "Basic " +
@@ -30,6 +31,7 @@ async function connect() {
         method: "POST",
         headers,
         body: JSON.stringify(body),
+        signal: AbortSignal.timeout(15000),
       }),
     );
   }
@@ -42,10 +44,11 @@ async function connect() {
   if (b?.bucketType !== "allPrivate") throw Error("Private bucket required");
   const bucketId = b.bucketId;
   return {
-    async read(key: string) {
+    async read(key: string, signal?: AbortSignal) {
       const r = await fetch(downloadUrl + "/file/" + bucket + "/shop/" + key, {
         headers,
         cache: "no-store",
+        signal,
       });
       if (r.status === 404) return null;
       if (!r.ok) throw Error("Download " + r.status);
@@ -54,24 +57,33 @@ async function connect() {
     async put(key: string, value: object, mediaType = "image/webp") {
       const fileName = "shop/" + key;
       if (value instanceof Buffer || !("deleted" in value)) {
-        const u = await call("get_upload_url", { bucketId });
         const body = Buffer.isBuffer(value)
           ? value
           : Buffer.from(JSON.stringify(value));
-        await checked(
-          await fetch(u.uploadUrl, {
-            method: "POST",
-            headers: {
-              Authorization: u.authorizationToken,
-              "X-Bz-File-Name": fileName,
-              "Content-Type": Buffer.isBuffer(value)
-                ? mediaType
-                : "application/json",
-              "X-Bz-Content-Sha1": "do_not_verify",
-            },
-            body: new Uint8Array(body),
-          }),
-        );
+        // B2 is often briefly busy and expects a retry with a new upload URL.
+        for (let attempt = 1; ; attempt++)
+          try {
+            const u = await call("get_upload_url", { bucketId });
+            await checked(
+              await fetch(u.uploadUrl, {
+                method: "POST",
+                headers: {
+                  Authorization: u.authorizationToken,
+                  "X-Bz-File-Name": fileName,
+                  "Content-Type": Buffer.isBuffer(value)
+                    ? mediaType
+                    : "application/json",
+                  "X-Bz-Content-Sha1": "do_not_verify",
+                },
+                body: new Uint8Array(body),
+                signal: AbortSignal.timeout(30000),
+              }),
+            );
+            break;
+          } catch (e) {
+            if (attempt === 3) throw e;
+            await new Promise((done) => setTimeout(done, attempt * 300));
+          }
       } else await call("hide_file", { bucketId, fileName });
     },
     async keys(prefix: string) {

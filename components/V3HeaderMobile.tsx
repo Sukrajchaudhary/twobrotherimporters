@@ -1,3 +1,4 @@
+import StoreActions from "./StoreActions";
 import { CategoryNav, MobileCategories } from "./CategoryNav";
 import { cn } from "@/lib/utils";
 
@@ -27,7 +28,7 @@ export function V3HeaderMobile({ className }: { className?: string }) {
               if (e.key === "Enter" && e.currentTarget === e.target)
                 e.currentTarget.click();
             }}
-            className="flex gap-[8px] items-center overflow-clip relative shrink-0 w-[145px]"
+            className="flex gap-[8px] items-center overflow-clip relative shrink-0 w-[132px]"
             data-route="21:1197"
             data-name="Brand"
           >
@@ -53,48 +54,7 @@ export function V3HeaderMobile({ className }: { className?: string }) {
               </p>
             </div>
           </div>
-          <a
-            className="block cursor-pointer relative shrink-0 size-[44px]"
-            href="https://wa.me/9779741660157?text=Hello%202%20Brothers%20Importers!%20I%20would%20like%20help%20with%20a%20product%20or%20order."
-            target="_blank"
-            data-name="Chat · 44px touch target"
-          >
-            <p className="absolute font-bold leading-[1.32] left-[7.5px] text-[#087b54] text-[12px] text-left top-[14px] whitespace-nowrap">
-              Chat
-            </p>
-          </a>
-          <a
-            tabIndex={0}
-            role="link"
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && e.currentTarget === e.target)
-                e.currentTarget.click();
-            }}
-            className="block cursor-pointer relative shrink-0 size-[44px]"
-            data-route="23:3562"
-            data-name="Wishlist · 44px touch target"
-          >
-            <p className="absolute font-normal leading-[1.32] left-[10px] text-[#101828] text-[23px] text-left top-[7px] whitespace-nowrap">
-              ♡
-            </p>
-          </a>
-          <a
-            tabIndex={0}
-            role="link"
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && e.currentTarget === e.target)
-                e.currentTarget.click();
-            }}
-            className="block cursor-pointer relative shrink-0 size-[44px]"
-            data-route="23:3695"
-            data-name="Cart · 44px touch target"
-          >
-            <img
-              alt=""
-              className="absolute block inset-0 max-w-none size-full"
-              src="/8da58055ce0e6ab2.svg"
-            />
-          </a>
+          <StoreActions mobile />
         </div>
         <div
           className="flex flex-col items-start overflow-clip pb-[10px] px-[16px] relative shrink-0 w-[390px]"

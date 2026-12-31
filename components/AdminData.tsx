@@ -1,5 +1,5 @@
 ﻿import Icon from "./AdminIcon";
-import type { Row, Kind } from "./Shop";
+import type { Row, Kind, Line } from "./Shop";
 export type View = Kind | "overview";
 export type Action = "create" | "edit" | "view" | "delete";
 export type Popup = { action: Action; kind: Kind; row?: Row };
@@ -30,7 +30,7 @@ export const stages = [
 ];
 export const payments = ["Paid", "Unpaid", "Refunded", "Unknown"];
 export const visibility = ["Active", "Draft", "Archived"];
-export const lines = (r: Row) => r.items || [r];
+export const lines = (r: Row): Line[] => r.items || [r];
 export function Badge({
   value,
   table = false,

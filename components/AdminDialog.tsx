@@ -133,6 +133,9 @@ function ProductFields({ row }: { row?: Row }) {
             placeholder="Enter quantity"
             defaultValue={row?.stock ?? ""}
           />
+          {row && (
+            <input type="hidden" name="stockWas" value={row.stock ?? ""} />
+          )}
         </label>
       </div>
       <Select
@@ -215,6 +218,7 @@ function Details({
     ? [
         ["Order ID", oid(r)],
         ["Customer", person(r)],
+        ...(r.source ? [["Source", r.source]] : []),
         ["Email", r.email],
         ["Phone", r.phone],
         ["Address", [r.address, r.city, r.district].filter(Boolean).join(", ")],
