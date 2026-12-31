@@ -103,7 +103,14 @@ const { chromium } = require("playwright-core"),
       await p.locator('a[href*="/admin"],a[href*="/account"]').count(),
       0,
     );
-    await p.getByRole("link", { name: "Guest checkout", exact: true }).click();
+    assert.equal(
+      await p
+        .locator("nav[aria-label=Shopping] .lucide-circle-user-round")
+        .count(),
+      0,
+    );
+    assert.equal(await p.getByText(/log ?in|sign ?(up|in)/i).count(), 0);
+    await p.goto(base + "/checkout");
     await p.waitForSelector(".delivery-fields");
     assert.equal(await p.locator("input[type=password]").count(), 0);
     assert(

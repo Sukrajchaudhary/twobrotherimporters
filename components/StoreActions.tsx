@@ -1,4 +1,4 @@
-﻿import { CircleUserRound, Heart, ShoppingCart } from "lucide-react";
+﻿import { Heart, ShoppingCart } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 import { support } from "./Footer";
 import { useCatalog } from "./LiveCatalog";
@@ -23,14 +23,6 @@ export default function StoreActions({ mobile = false }: { mobile?: boolean }) {
       >
         <FaWhatsapp size={22} />
         {!mobile && "WhatsApp"}
-      </a>
-      <a
-        className={icon}
-        href="/checkout"
-        aria-label="Guest checkout"
-        title="Guest checkout"
-      >
-        <CircleUserRound size={23} />
       </a>
       <button
         type="button"
