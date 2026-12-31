@@ -177,7 +177,7 @@ export function Campaigns({ mobile = false }: { mobile?: boolean }) {
         <section
           aria-label="Store promotions"
           className={
-            "relative isolate overflow-hidden bg-[#08182e] text-white " +
+            "relative isolate overflow-hidden rounded-lg bg-[#08182e] text-white " +
             (mobile ? "h-[285px] w-[390px]" : "h-[440px] w-[1440px]")
           }
         >
