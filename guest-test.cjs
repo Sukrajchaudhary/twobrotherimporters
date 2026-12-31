@@ -199,6 +199,11 @@ const { chromium } = require("playwright-core"),
   await p.goto(base + "/admin/login");
   await p.fill("[name=email]", process.env.ADMIN_EMAIL);
   await p.fill("[name=password]", process.env.ADMIN_PASSWORD);
+  const password = p.locator("[name=password]");
+  await p.getByRole("button", { name: "Show password" }).click();
+  assert.equal(await password.getAttribute("type"), "text");
+  await p.getByRole("button", { name: "Hide password" }).click();
+  assert.equal(await password.getAttribute("type"), "password");
   await p.getByText("Log in", { exact: true }).click();
   await p.waitForSelector(".commerce");
   assert.equal((await get()).orders.length, 1);

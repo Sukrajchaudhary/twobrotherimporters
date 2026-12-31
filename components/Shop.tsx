@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, type FormEvent } from "react";
+import { Eye, EyeOff } from "lucide-react";
 import Dashboard from "./Dashboard";
 import Skeleton from "./Skeleton";
 export type Line = {
@@ -54,7 +55,8 @@ export async function request(form?: FormData) {
 export default function Shop() {
   const [data, set] = useState<Data>(),
     [busy, lock] = useState(false),
-    [error, warn] = useState("");
+    [error, warn] = useState(""),
+    [visible, reveal] = useState(false);
   function refresh() {
     return request().then(set);
   }
@@ -120,12 +122,23 @@ export default function Shop() {
         </label>
         <label>
           Password
-          <input
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            required
-          />
+          <span className="relative block">
+            <input
+              name="password"
+              type={visible ? "text" : "password"}
+              autoComplete="current-password"
+              className="!pr-12"
+              required
+            />
+            <button
+              type="button"
+              aria-label={visible ? "Hide password" : "Show password"}
+              onClick={() => reveal(!visible)}
+              className="absolute right-0 bottom-0 grid size-11 place-items-center text-slate-500 hover:text-blue-700"
+            >
+              {visible ? <EyeOff size={20} /> : <Eye size={20} />}
+            </button>
+          </span>
         </label>
         {error && (
           <p role="alert" className="text-red-700">
